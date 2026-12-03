@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Booking &amp; Fare Calculator | SADHI CAR RENTAL</title>
+  <meta name="description" content="Book your royal car online at SADHI CAR RENTAL. Instant fare calculator for BMW, Thar, Scorpio, Swift, Baleno, Innova, Fortuner, Creta, Venue, and Verna." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="top-royal-bar">
+    <div class="container">
+      <div class="top-bar-group">
+        <span class="top-bar-item">Owner: <strong>JAYESH ITODA</strong></span>
+        <span class="top-bar-item">Address: <strong>UMA BHAVAN, ANAND BORSAD CHOKID, KRISHNA PLATINUM</strong></span>
+      </div>
+      <div class="top-bar-group">
+        <span class="top-bar-item">24/7 Helpline: <a href="tel:+919313875563"><strong>+91 93138 75563</strong></a></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-crest">S</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">SADHI CAR RENTAL</span>
+          <span class="brand-tagline">Royal Fleet &bull; Anand</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="fleet.html">Fleet &amp; Rates</a>
+        <a href="booking.html" class="active">Booking</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+919313875563" class="btn btn-outline-gold btn-sm">Call 9313875563</a>
+        <a href="booking.html" class="btn btn-gold btn-sm">Reserve Car</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span class="gold-text">Booking</span></div>
+      <h1 class="section-heading">Royal <span class="gold-text">Reservation &amp; Fare Estimator</span></h1>
+      <p class="section-subtext" style="margin-inline:auto;">
+        Select any of our 10 real vehicles, calculate your estimated tariff live, and confirm directly with Jayesh Itoda.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-layout">
+      <form id="bookingForm" class="form-card">
+        <span class="section-tag">Step-by-Step Reservation</span>
+        <h2 class="section-heading" style="font-size:1.75rem;margin-bottom:22px;">Book Your <span class="gold-text">Royal Ride</span></h2>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="bookingCar">Choose Vehicle (10 Royal Cars)</label>
+            <select id="bookingCar" class="select-royal" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="driveMode">Service Mode</label>
+            <select id="driveMode" class="select-royal">
+              <option value="Self-Drive">Self-Drive</option>
+              <option value="Chauffeur Driven">Chauffeur Driven (+₹600/day)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupLocation">Pickup Location</label>
+            <input type="text" id="pickupLocation" class="input-royal" value="Uma Bhavan, Anand Borsad Chokid, Krishna Platinum" required />
+          </div>
+
+          <div class="form-group">
+            <label for="pickupDate">Pickup Date</label>
+            <input type="date" id="pickupDate" class="input-royal" required />
+          </div>
+
+          <div class="form-group">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate" class="input-royal" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Your Full Name</label>
+            <input type="text" id="customerName" class="input-royal" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Mobile Number</label>
+            <input type="tel" id="customerPhone" class="input-royal" placeholder="10-digit mobile number" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="bookingNotes">Special Requests (Wedding Decor, Outstation Route, Airport Pickup)</label>
+            <textarea id="bookingNotes" class="textarea-royal" rows="3" placeholder="Optional trip details..."></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+          <button type="submit" class="btn btn-gold">Generate Royal Booking Summary</button>
+          <a href="tel:+919313875563" class="btn btn-outline-gold">Direct Call: 9313875563</a>
+        </div>
+
+        <div id="bookingConfirmation" class="alert-success" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside class="quote-summary-box">
+        <span class="section-tag">Live Tariff Estimate</span>
+        <div class="quote-car-preview">
+          <img id="quoteCarImg" src="images/bmw.jpg" alt="Selected Car Preview" />
+        </div>
+        <h3 id="quoteCarName" class="font-display" style="font-size:1.25rem;margin-bottom:14px;">BMW — BMW Luxury Sedan</h3>
+
+        <div class="quote-line">
+          <span>Daily Rental Rate</span>
+          <strong id="quoteDailyRate">₹9,500</strong>
+        </div>
+        <div class="quote-line">
+          <span>Duration</span>
+          <strong id="quoteDays">1 Day</strong>
+        </div>
+        <div class="quote-line">
+          <span>Chauffeur Allowance</span>
+          <strong id="quoteDriverFee">₹0 (Self-Drive)</strong>
+        </div>
+        <div class="quote-line">
+          <span>Outstation Extra km Rate</span>
+          <strong id="quotePerKm">₹85 / km</strong>
+        </div>
+        <div class="quote-line total">
+          <span>Estimated Total</span>
+          <span id="quoteTotal">₹9,500</span>
+        </div>
+
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:14px;">
+          * Fuel, state border tax, and toll charges are extra as applicable. Valid Driving License &amp; Aadhaar required for self-drive rentals.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Rental Packages -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Tailored Experiences</span>
+        <h2 class="section-heading">Royal <span class="gold-text">Rental Packages</span></h2>
+        <div class="royal-divider"><span></span><span class="crest-dot"></span><span></span></div>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="royal-card">
+          <div class="royal-icon">&#9819;</div>
+          <h3>Wedding &amp; Baraat Luxury</h3>
+          <p>Arrive in royal style with BMW, Toyota Fortuner, or Mahindra Thar — custom ribbon &amp; floral prep coordination available.</p>
+        </div>
+        <div class="royal-card">
+          <div class="royal-icon">&#9993;</div>
+          <h3>Corporate &amp; VIP Airport</h3>
+          <p>Punctual Anand, Vadodara, and Ahmedabad Airport transfers with uniformed chauffeurs in Verna, Creta, and Innova.</p>
+        </div>
+        <div class="royal-card">
+          <div class="royal-icon">&#9873;</div>
+          <h3>Family Outstation Tours</h3>
+          <p>Spacious 7-seater Scorpio, Innova, and Fortuner or economical Swift, Baleno, and Venue for comfortable Gujarat trips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:14px;">
+            <div class="brand-crest">S</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">SADHI CAR RENTAL</span>
+              <span class="brand-tagline">Royal Mobility Partner</span>
+            </div>
+          </div>
+          <p>Premier royal car rental service in Anand offering 10 real, well-maintained vehicles.</p>
+        </div>
+        <div>
+          <h4>5 Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fleet.html">Fleet &amp; Rates (10 Cars)</a></li>
+            <li><a href="booking.html">Book a Car</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our 10 Cars</h4>
+          <p>BMW &bull; Thar &bull; Scorpio &bull; Swift &bull; Baleno &bull; Innova &bull; Fortuner &bull; Creta &bull; Venue &bull; Verna</p>
+        </div>
+        <div>
+          <h4>Owner &amp; Showroom</h4>
+          <p><strong>Owner:</strong> JAYESH ITODA</p>
+          <p><strong>Phone:</strong> <a href="tel:+919313875563">+91 93138 75563</a></p>
+          <p><strong>Address:</strong> UMA BHAVAN, ANAND BORSAD CHOKID, KRISHNA PLATINUM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SADHI CAR RENTAL. All Rights Reserved.</span>
+        <span>Owned &amp; Managed by <strong class="gold-text">JAYESH ITODA</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

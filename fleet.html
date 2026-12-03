@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleet &amp; Rates (10 Real Cars) | SADHI CAR RENTAL</title>
+  <meta name="description" content="Explore all 10 real cars at SADHI CAR RENTAL with transparent rates: BMW, Thar, Scorpio, Swift, Baleno, Innova, Fortuner, Creta, Venue, and Verna." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="top-royal-bar">
+    <div class="container">
+      <div class="top-bar-group">
+        <span class="top-bar-item">Owner: <strong>JAYESH ITODA</strong></span>
+        <span class="top-bar-item">Address: <strong>UMA BHAVAN, ANAND BORSAD CHOKID, KRISHNA PLATINUM</strong></span>
+      </div>
+      <div class="top-bar-group">
+        <span class="top-bar-item">24/7 Helpline: <a href="tel:+919313875563"><strong>+91 93138 75563</strong></a></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-crest">S</div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">SADHI CAR RENTAL</span>
+          <span class="brand-tagline">Royal Fleet &bull; Anand</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="fleet.html" class="active">Fleet &amp; Rates</a>
+        <a href="booking.html">Booking</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+919313875563" class="btn btn-outline-gold btn-sm">Call 9313875563</a>
+        <a href="booking.html" class="btn btn-gold btn-sm">Reserve Car</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span class="gold-text">Fleet &amp; Rates</span></div>
+      <h1 class="section-heading">Our <span class="gold-text">10 Real Royal Vehicles</span></h1>
+      <p class="section-subtext" style="margin-inline:auto;">
+        Exclusively featuring real photos and transparent tariffs for BMW, Thar, Scorpio, Swift, Baleno, Innova, Fortuner, Creta, Venue, and Verna.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="fleet-controls">
+        <div class="filter-pills" role="group" aria-label="Filter cars by category">
+          <button type="button" class="filter-pill active" data-category="All">All (10)</button>
+          <button type="button" class="filter-pill" data-category="Luxury">Luxury</button>
+          <button type="button" class="filter-pill" data-category="SUV">SUV</button>
+          <button type="button" class="filter-pill" data-category="MPV">MPV</button>
+          <button type="button" class="filter-pill" data-category="Sedan">Sedan</button>
+          <button type="button" class="filter-pill" data-category="Hatchback">Hatchback</button>
+        </div>
+
+        <div class="fleet-search-sort">
+          <input type="search" id="fleetSearch" class="input-royal" placeholder="Search BMW, Thar, Swift..." aria-label="Search cars" />
+          <select id="fleetSort" class="select-royal" aria-label="Sort cars by rate">
+            <option value="default">Sort: Featured Order</option>
+            <option value="price-asc">Rate: Low to High</option>
+            <option value="price-desc">Rate: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="fleetCountLabel" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">Showing 10 of 10 Royal Vehicles</p>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <!-- Complete Tariff Table -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-tag">Official Rate Card</span>
+        <h2 class="section-heading">Royal <span class="gold-text">Tariff Comparison</span></h2>
+        <p class="section-subtext">Clear daily rental rates and outstation per-kilometer pricing across all 10 vehicles.</p>
+        <div class="royal-divider"><span></span><span class="crest-dot"></span><span></span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="royal-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Vehicle Name</th>
+              <th>Category</th>
+              <th>Seating</th>
+              <th>Transmission</th>
+              <th>Daily Rate</th>
+              <th>Outstation / km</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tariffTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="carModal" role="dialog" aria-modal="true" aria-labelledby="modalCarTitle">
+    <div class="modal-panel">
+      <img id="modalCarImg" src="" alt="" class="modal-img" />
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <h3 id="modalCarTitle" class="font-display" style="font-size:1.4rem;"></h3>
+            <p id="modalCarSub" style="color:var(--gold);font-size:0.86rem;font-weight:600;"></p>
+          </div>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close details">&times;</button>
+        </div>
+        <p id="modalCarRate" class="gold-text" style="font-weight:700;font-size:1.1rem;margin-bottom:10px;"></p>
+        <p id="modalCarDesc" style="color:var(--text-secondary);font-size:0.94rem;"></p>
+        <div class="car-specs" id="modalCarSpecs" style="margin:16px 0;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="booking.html" id="modalBookBtn" class="btn btn-gold">Proceed to Booking</a>
+          <a href="https://wa.me/919313875563" id="modalWaBtn" target="_blank" rel="noopener" class="btn btn-outline-gold">WhatsApp Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:14px;">
+            <div class="brand-crest">S</div>
+            <div class="brand-text-wrap">
+              <span class="brand-name">SADHI CAR RENTAL</span>
+              <span class="brand-tagline">Royal Mobility Partner</span>
+            </div>
+          </div>
+          <p>Premier royal car rental service in Anand offering 10 real, well-maintained vehicles.</p>
+        </div>
+        <div>
+          <h4>5 Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="fleet.html">Fleet &amp; Rates (10 Cars)</a></li>
+            <li><a href="booking.html">Book a Car</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our 10 Cars</h4>
+          <p>BMW &bull; Thar &bull; Scorpio &bull; Swift &bull; Baleno &bull; Innova &bull; Fortuner &bull; Creta &bull; Venue &bull; Verna</p>
+        </div>
+        <div>
+          <h4>Owner &amp; Showroom</h4>
+          <p><strong>Owner:</strong> JAYESH ITODA</p>
+          <p><strong>Phone:</strong> <a href="tel:+919313875563">+91 93138 75563</a></p>
+          <p><strong>Address:</strong> UMA BHAVAN, ANAND BORSAD CHOKID, KRISHNA PLATINUM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SADHI CAR RENTAL. All Rights Reserved.</span>
+        <span>Owned &amp; Managed by <strong class="gold-text">JAYESH ITODA</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
